@@ -1,0 +1,28 @@
+# secretos y entorno ? NUNCA subir
+*.env
+.env*
+*key*.pem
+*.key
+secrets/
+*_secrets*
+
+# archivos de vmware/gns3 ? gigantes o regenerables
+*.vmdk
+*.vmsd
+*.vmxf
+*.nvram
+*.vmem
+*.vmsn
+*.lck
+*.log
+*.pcapng
+*.pcap
+
+# basura de windows
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# temporales de python
+__pycache__/
+*.pyc

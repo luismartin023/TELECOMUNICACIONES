@@ -1,0 +1,125 @@
+Current configuration : 1561 bytes
+!
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R-SALON
+!
+boot-start-marker
+boot-end-marker
+!
+enable secret 5 $1$wKUW$s3mMKZF1lrPvxYMevDw/p1
+!
+no aaa new-model
+memory-size iomem 5
+no ip icmp rate-limit unreachable
+ip cef
+!
+!
+!
+!
+no ip domain lookup
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+archive
+ log config
+  hidekeys
+! 
+!
+!
+!
+ip tcp synwait-time 5
+!
+!
+!
+!
+interface FastEthernet0/0
+ description LAN de Salon
+ ip address 10.19.1.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ description Enlace con R-COCIN
+ ip address 10.19.12.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ description Enlace con R-CAJA
+ ip address 10.19.13.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet2/0
+ description Enlace hacia el ISP
+ ip address 192.0.2.73 255.255.255.252
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+ip route 0.0.0.0 0.0.0.0 192.0.2.74
+ip route 10.19.2.0 255.255.255.0 10.19.12.2
+ip route 10.19.2.0 255.255.255.0 10.19.13.2 200
+ip route 10.19.3.0 255.255.255.0 10.19.13.2
+ip route 10.19.3.0 255.255.255.0 10.19.12.2 200
+!
+!
+no ip http server
+no ip http secure-server
+!
+no cdp log mismatch duplex
+!
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+!
+banner motd ^CACCESO RESTRINGIDO - RESTAURANTE JUANILLO^C
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ login
+!
+!
+end

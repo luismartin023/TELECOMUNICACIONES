@@ -1,0 +1,125 @@
+Current configuration : 1592 bytes
+!
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R-CAJA
+!
+boot-start-marker
+boot-end-marker
+!
+enable secret 5 $1$hLEf$UaBMUkGUsVUYexrjEzCGO0
+!
+no aaa new-model
+memory-size iomem 5
+no ip icmp rate-limit unreachable
+ip cef
+!
+!
+!
+!
+no ip domain lookup
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+archive
+ log config
+  hidekeys
+! 
+!
+!
+!
+ip tcp synwait-time 5
+!
+!
+!
+!
+interface FastEthernet0/0
+ description LAN de Caja
+ ip address 10.19.3.1 255.255.255.0
+ ip access-group BLOQ-RED-COCIN out
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ description Enlace con R-SALON
+ ip address 10.19.13.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ description Enlace con R-COCIN
+ ip address 10.19.23.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+ip route 0.0.0.0 0.0.0.0 10.19.13.1
+ip route 0.0.0.0 0.0.0.0 10.19.23.1 200
+ip route 10.19.1.0 255.255.255.0 10.19.13.1
+ip route 10.19.1.0 255.255.255.0 10.19.23.1 200
+ip route 10.19.2.0 255.255.255.0 10.19.23.1
+ip route 10.19.2.0 255.255.255.0 10.19.13.1 200
+!
+!
+no ip http server
+no ip http secure-server
+!
+ip access-list standard BLOQ-RED-COCIN
+ deny   10.19.2.0 0.0.0.255
+ permit any
+!
+no cdp log mismatch duplex
+!
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+!
+banner motd ^CACCESO RESTRINGIDO - RESTAURANTE JUANILLO^C
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ login
+!
+!
+end
